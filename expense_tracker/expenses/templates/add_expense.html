@@ -1,0 +1,17 @@
+<h2>Add Expense</h2>
+
+<form method="POST">
+{% csrf_token %}
+
+<select name="category">
+{% for cat in categories %}
+<option value="{{ cat.id }}">{{ cat.name }}</option>
+{% endfor %}
+</select><br><br>
+
+<input type="number" name="amount" placeholder="Amount"><br><br>
+<input type="text" name="description" placeholder="Description"><br><br>
+<input type="date" name="date"><br><br>
+
+<button type="submit">Save Expense</button>
+</form>
